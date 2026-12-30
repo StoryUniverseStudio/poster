@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "poster",
+  "title": "Poster",
+  "description": "One adjustable poster for Blender, with curling corners, ripples, folds and tape.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/poster",
+  "tags": [
+    "bedroom",
+    "decoration",
+    "dorm",
+    "modern",
+    "paper",
+    "picture",
+    "poster",
+    "wall"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
