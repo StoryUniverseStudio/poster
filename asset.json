@@ -1,25 +1,83 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "poster",
   "title": "Poster",
   "description": "One adjustable poster for Blender, with curling corners, ripples, folds and tape.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/poster",
-  "tags": [
-    "bedroom",
-    "decoration",
-    "dorm",
-    "modern",
-    "paper",
-    "picture",
-    "poster",
-    "wall"
-  ],
+  "tags": ["bedroom", "decoration", "dorm", "modern", "paper", "picture", "poster", "wall"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "poster-610", "name": "Poster 610", "offer": {"kind": "node_group", "name": "Poster"}, "settings": {"Seed": 1}},
+    {
+      "id": "poster-folded",
+      "name": "Poster folded",
+      "offer": {"kind": "node_group", "name": "Poster"},
+      "settings": {"Seed": 2, "Fold lines": 1.0, "Curl": 0.6}
+    },
+    {
+      "id": "small-print",
+      "name": "Small print",
+      "offer": {"kind": "node_group", "name": "Poster"},
+      "settings": {"Seed": 3, "Width": 0.28, "Height": 0.36}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Poster",
+        "kind": "node_group",
+        "file": "Poster.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.61, "min": 0.1, "max": 2.0},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.914, "min": 0.1, "max": 2.5},
+          {
+            "name": "Curl",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Corners that lift off the wall"
+          },
+          {
+            "name": "Waves",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Damp makes paper ripple"
+          },
+          {
+            "name": "Fold lines",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "From being sold folded up"
+          },
+          {"name": "Tape", "type": "boolean", "default": true},
+          {"name": "Tape length", "type": "number", "unit": "m", "default": 0.05, "min": 0.01, "max": 0.2},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Picture", "Back", "Tape strip"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Poster", "kind": "object", "file": "Poster.blend"}
+    ]
   }
 }
